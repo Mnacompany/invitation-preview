@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<!-- Made by make-preview.mjs from template.html - do not edit a client's copy by hand; change clients\<slug>.json and run it again. -->
+<title>Your wedding invitation preview</title>
+<meta name="description" content="30 invitation designs with your names and wedding date by iCraft Media">
+<meta property="og:title" content="Your wedding invitation preview">
+<meta property="og:description" content="30 invitation designs with your names and wedding date by iCraft Media">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mnacompany.github.io/invitation-preview/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://mnacompany.github.io/invitation-preview/">
+<meta name="theme-color" content="#fbf6ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%239c2337'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23f6dca0' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fbf6ee; --paper: #fffdf9; --ink: #2b1d1a; --soft: #6f5e57; --line: #e7dccb;
+    --maroon: #7a1f33; --maroon-dark: #5c1626; --gold: #b0883c; --gold-soft: #f2e7d6;
+    --serif: "Cormorant Garamond", Georgia, serif; --sans: "Jost", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 16px/1.6 var(--sans); }
+  body.locked, body.viewing { overflow: hidden; }
+  button, input { font: inherit; }
+  .wrap { max-width: 720px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+
+  /* ---------- opening: an envelope addressed to them ---------- */
+  .intro { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center;
+           gap: 14px; padding: 24px; background: radial-gradient(ellipse at 50% 40%, #fffaf1 0%, var(--cream) 60%, #f3e8d6 100%);
+           transition: opacity .8s ease; }
+  .intro.gone { opacity: 0; pointer-events: none; }
+  .intro .to { margin: 0; font-size: 12px; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
+  .intro .who { margin: 0; text-align: center; font: italic 600 clamp(32px, 9vw, 46px)/1.1 var(--serif); color: var(--maroon); }
+  .intro .from { margin: -4px 0 6px; font-size: 14px; color: var(--soft); text-align: center; }
+  .env { position: relative; width: min(84vw, 340px); aspect-ratio: 3 / 2; perspective: 900px; margin-top: 18px; }
+  .env .back { position: absolute; inset: 0; border-radius: 10px; background: #6b1a2c; box-shadow: 0 22px 40px -22px rgba(60, 10, 20, .7); }
+  .env .card { position: absolute; left: 7%; right: 7%; top: 7%; bottom: 7%; z-index: 1; border-radius: 6px; background: var(--paper);
+               display: flex; align-items: center; justify-content: center; text-align: center;
+               font: italic 600 22px/1.2 var(--serif); color: var(--maroon); transition: transform .9s cubic-bezier(.2,.8,.2,1) .55s; }
+  .env .pocket { position: absolute; inset: 0; z-index: 2; border-radius: 10px; background: #86263b;
+                 clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%); }
+  .env .flap { position: absolute; left: 0; right: 0; top: 0; height: 60%; z-index: 3; border-radius: 10px 10px 0 0; background: #74202f;
+               clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: 50% 0; transition: transform .7s ease .15s, z-index 0s .5s; }
+  .seal { position: absolute; left: 50%; top: 60%; z-index: 4; width: 82px; height: 82px; transform: translate(-50%, -50%);
+          border: 0; border-radius: 50%; cursor: pointer; color: #f6dca0; font: 600 23px/1 var(--serif);
+          background: radial-gradient(circle at 34% 30%, #d0566a 0%, #9c2337 45%, #6d1424 100%);
+          box-shadow: 0 6px 14px -4px rgba(60, 10, 20, .6), inset 0 0 0 5px rgba(255, 255, 255, .08), inset 0 0 0 7px rgba(0, 0, 0, .12);
+          transition: transform .45s ease, opacity .45s ease; animation: pulse 2.4s ease-in-out infinite; }
+  .seal:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+  @keyframes pulse { 50% { transform: translate(-50%, -50%) scale(1.06); } }
+  .env.open .seal { animation: none; transform: translate(-50%, -50%) scale(1.35); opacity: 0; pointer-events: none; }
+  .env.open .flap { transform: rotateX(180deg); z-index: 0; }
+  .env.open .card { transform: translateY(-46%); }
+  .intro .hint { margin: 14px 0 0; font-size: 14px; color: var(--soft); }
+  /* while the envelope opens, the lines above it step back: the open flap would cover them, and the card shows the names */
+  .intro .to, .intro .who, .intro .from { transition: opacity .35s ease; }
+  .intro.opening .to, .intro.opening .who, .intro.opening .from { opacity: 0; }
+
+  .petal { position: fixed; top: -30px; z-index: 45; width: 14px; height: 10px; border-radius: 70% 0 70% 0; background: #e07a8b; opacity: .85;
+           pointer-events: none; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translate(var(--drift), 110vh) rotate(540deg); opacity: .6; } }
+
+  /* ---------- the letter ---------- */
+  .brand { text-align: center; padding-top: 26px; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+  .letter { text-align: center; padding-top: 22px; padding-bottom: 8px; }
+  .letter .hi { margin: 0; font: italic 500 24px/1.2 var(--serif); color: var(--soft); }
+  .letter h1 { margin: 4px 0 0; font: 600 clamp(44px, 12vw, 74px)/1.02 var(--serif); color: var(--maroon); }
+  .letter h1 .amp { font-style: italic; color: var(--gold); padding: 0 .1em; }
+  .rule { width: 130px; height: 1px; margin: 22px auto; background: linear-gradient(90deg, transparent, var(--gold), transparent); position: relative; }
+  .rule::after { content: ""; position: absolute; left: 50%; top: -4px; width: 8px; height: 8px; background: var(--cream); border: 1px solid var(--gold); transform: translateX(-50%) rotate(45deg); }
+  .count { display: inline-flex; align-items: baseline; gap: 10px; margin: 0; }
+  .count b { font: 600 56px/1 var(--serif); color: var(--maroon); }
+  .count span { font: italic 500 22px/1.2 var(--serif); color: var(--ink); text-align: left; }
+  .date { margin: 8px 0 0; font-size: 15px; letter-spacing: .06em; color: var(--soft); }
+  .note { max-width: 520px; margin: 18px auto 0; color: var(--soft); }
+
+  h2 { margin: 0; text-align: center; font: 600 30px/1.15 var(--serif); color: var(--maroon); }
+  .sub { margin: 6px auto 0; max-width: 520px; text-align: center; color: var(--soft); font-size: 15px; }
+  section { padding-top: 38px; }
+
+
+  /* the designs: phone-shaped cards, the same as the choose page (a tap on a card opens the design);
+     .dcard, because .card is the paper inside the envelope */
+  .designs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; margin-top: 22px; }
+  @media (min-width: 700px) { .designs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 22px; } }
+  @media (max-width: 699px) {   /* two in a row: an odd last card sits in the middle */
+    .designs > .dcard:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 7px); }
+  }
+  .dcard { display: block; text-align: left; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+  .dcard .phone { position: relative; aspect-ratio: 412 / 915; border-radius: 20px; overflow: hidden; background: #eee3d3;
+                  border: 5px solid #2b1d1a; box-shadow: 0 10px 24px -14px rgba(43, 29, 26, .55); transition: transform .25s ease; }
+  .dcard .phone img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .dcard:hover .phone { transform: translateY(-4px); }
+  .dcard .open { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); white-space: nowrap; padding: 7px 14px; border-radius: 999px;
+                 background: rgba(255, 253, 249, .94); color: var(--maroon); font-size: 13px; }
+  .dcard .mine { position: absolute; left: 8px; top: 8px; padding: 3px 9px; border-radius: 999px; background: var(--maroon); color: #fff; font-size: 11.5px; }
+  .dcard h3 { margin: 10px 2px 0; font: 600 21px/1.2 var(--serif); color: var(--ink); }
+  .dcard p { margin: 3px 2px 0; font-size: 13.5px; line-height: 1.45; color: var(--soft); }
+  /* many designs: a wider section, 4 in a row on a computer */
+  #s-designs.many { max-width: 1080px; }
+  @media (min-width: 980px) { #s-designs.many .designs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  /* tabs Hindu Wedding / Muslim Wedding / Christian Wedding / All designs (same as the choose page) — only when the
+     designs on the page are of more than one kind */
+  .tabs-wrap { position: sticky; top: 0; z-index: 10; margin: 20px -20px 0; background: rgba(251, 246, 238, .96);
+               backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 12px 18px; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs > :first-child { margin-left: auto; } .tabs > :last-child { margin-right: auto; }   /* centred, but never cut off */
+  .tab { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+         border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-size: 15px; white-space: nowrap; }
+  .tab .n { font-size: 12px; min-width: 22px; padding: 1px 7px; border-radius: 999px; background: #f2e7d6; color: #6b4a1c; text-align: center; }
+  .tab[aria-selected="true"] { background: var(--maroon); border-color: var(--maroon); color: #fff; }
+  .tab[aria-selected="true"] .n { background: rgba(255, 255, 255, .2); color: #fff; }
+  .tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  @media (max-width: 560px) { .tabs { gap: 5px; padding: 10px 8px; } .tab { padding: 0 10px; gap: 5px; font-size: 14px; }
+    .tab .n { min-width: 18px; padding: 1px 5px; font-size: 11.5px; } .tab .rest { display: none; } }
+  .dcount { margin: 14px 0 0; text-align: center; font-size: 14px; color: var(--soft); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 999px;
+         border: 1px solid var(--maroon); background: transparent; color: var(--maroon); cursor: pointer; text-decoration: none; font-size: 15px; }
+  .btn.solid { background: var(--maroon); color: #fff; }
+  .btn.solid:hover { background: var(--maroon-dark); }
+  .btn:focus-visible, .dcard:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  /* family */
+  .family { margin-top: 22px; padding: 22px 20px; border-radius: 18px; background: var(--gold-soft); text-align: center; }
+  .family h2 { font-size: 27px; }
+  .family .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+  .family input { flex: 1 1 200px; max-width: 280px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); }
+
+  .foot { text-align: center; padding-top: 42px; padding-bottom: calc(44px + env(safe-area-inset-bottom)); }
+  .foot p { max-width: 500px; margin: 0 auto 16px; color: var(--soft); font-size: 15px; }
+  .foot small { display: block; margin-top: 22px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+
+  /* ---------- viewer: one design inside this page ---------- */
+  .viewer { position: fixed; inset: 0; z-index: 50; display: none; flex-direction: column; background: #111; }
+  .viewer.on { display: flex; }
+  .viewer:focus { outline: none; }
+  .bar { flex: none; display: flex; align-items: center; gap: 6px; height: calc(54px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 8px 0;
+         background: var(--paper); border-bottom: 1px solid var(--line); }
+  .bar button { display: inline-flex; align-items: center; gap: 5px; height: 40px; padding: 0 10px; border: 0; border-radius: 999px; background: none; color: var(--ink); cursor: pointer; font-size: 14px; }
+  .bar .back:hover, .bar .nav:hover { background: var(--gold-soft); }
+  .bar .title { flex: 1; min-width: 0; text-align: center; line-height: 1.15; }
+  .bar .title b { display: block; font: 600 18px/1.15 var(--serif); color: var(--maroon); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar .title span { font-size: 11.5px; color: var(--soft); }
+  .bar .nav { width: 36px; padding: 0; justify-content: center; font-size: 18px; }
+  .bar .pick { background: var(--maroon); color: #fff; padding: 0 14px; }
+  .bar .pick:hover { background: var(--maroon-dark); }
+  .bar .view { display: none; border: 1px solid var(--line); }
+  .stage { position: relative; flex: 1; }
+  .stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+  @media (min-width: 900px) {
+    .bar .view { display: inline-flex; }
+    .stage.phone-view { background: var(--cream); }
+    .stage.phone-view iframe { left: 50%; top: 18px; bottom: auto; width: 428px; height: calc(100% - 36px); transform: translateX(-50%);
+      border: 8px solid #2b1d1a; border-radius: 30px; box-shadow: 0 18px 40px -20px rgba(43, 29, 26, .6); }
+  }
+  @media (max-width: 420px) { .bar .back .txt, .bar .pick .txt2 { display: none; } }
+  .loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+             background: var(--cream); color: var(--soft); font: italic 500 20px var(--serif); transition: opacity .4s; }
+  .loading.done { opacity: 0; pointer-events: none; }
+  .spin { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--maroon); animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; z-index: 60; padding: 10px 18px; border-radius: 999px;
+           background: var(--ink); color: #fff; font-size: 14px; transition: .3s; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  @media (prefers-reduced-motion: reduce) {
+    .seal { animation: none; } .env .card, .env .flap, .seal, .intro { transition-duration: .01s; transition-delay: 0s; } .spin { animation-duration: 3s; }
+  }
+</style>
+</head>
+<body class="locked">
+
+<!-- Everything about this client, written by make-preview.mjs. -->
+<script type="application/json" id="client">{
+ "groom": "Rahul",
+ "bride": "Priya",
+ "order": "groom first",
+ "date": "2027-03-14",
+ "city": "",
+ "family": "",
+ "functions": [],
+ "note": "",
+ "brand": "iCraft Media",
+ "seller_whatsapp": "919714257330",
+ "designs": [
+  {
+   "name": "udaipur",
+   "title": "Royal Udaipur",
+   "about": "Palace doors open onto a lake palace. Chessboard events, dress codes, illustrated map, music.",
+   "live": "",
+   "type": "hindu",
+   "names": true
+  },
+  {
+   "name": "rameswaram",
+   "title": "Temple by the Sea",
+   "about": "A film that plays as you scroll: a temple by the sea, chapter by chapter, with all the events.",
+   "live": "",
+   "type": "hindu",
+   "names": true
+  },
+  {
+   "name": "ram-mandir",
+   "title": "Ram Mandir",
+   "about": "Temple sunrise with bells, invitation card, events, countdown, map and music.",
+   "live": "",
+   "type": "hindu",
+   "names": true
+  },
+  {
+   "name": "haripriti-raghuveer",
+   "title": "Golden Temple Doors",
+   "about": "Carved doors open into a golden courtyard. Two-day journey, rituals, photo slider, music.",
+   "live": "",
+   "type": "hindu",
+   "names": true
+  },
+  {
+   "name": "gulmohar",
+   "title": "Gulmohar",
+   "about": "Envelope with a wax seal, scratch card for the date, countdown, events with calendar buttons.",
+   "live": "",
+   "type": "hindu",
+   "names": true
+  },
+  {
+   "name": "vidisha-vijay",
+   "title": "Varanasi Watercolour",
+   "about": "Watercolour door films, शुभ विवाह card with parents, heart scratch card, five painted events.",
+   "live": "",
+   "type": "hindu",
+   "names": true
+  },
+  {
+   "name": "hills-film",
+   "title": "Film in the Hills",
+   "about": "Your story as a film that plays while scrolling, then events, countdown and venue.",
+   "live": "",
+   "type": "hindu",
+   "names": true
+  },
+  {
+   "name": "aarav-saisha",
+   "title": "Garden Watercolour",
+   "about": "Soft watercolour garden, envelope with wax seal, scratch card, photo story, four events.",
+   "live": "",
+   "type": "hindu",
+   "names": true
+  },
+  {
+   "name": "spandana-saisarath",
+   "title": "Sky Intro",
+   "about": "Opens with your names in the sky. Families, flip cards for each event, venue and countdown.",
+   "live": "",
+   "type": "hindu",
+   "names": true
+  },
+  {
+   "name": "shahi-patra",
+   "title": "Shahi Patra",
+   "about": "A royal letter with elephants and floral sprigs. Ceremonies, countdown and an RSVP card.",
+   "live": "",
+   "type": "hindu",
+   "names": false
+  },
+  {
+   "name": "noor-patra",
+   "title": "Noor Patra",
+   "about": "A palace garden in mint, blush and gold that comes alive as you scroll. Six ceremonies.",
+   "live": "",
+   "type": "hindu",
+   "names": false
+  },
+  {
+   "name": "rose-watercolor",
+   "title": "Rose Watercolour",
+   "about": "A hanging card in a rose garden, ceremonies to swipe through, venue and RSVP card.",
+   "live": "",
+   "type": "hindu",
+   "names": false
+  },
+  {
+   "name": "lotus-lagoon",
+   "title": "Lotus Lagoon",
+   "about": "Paper-cut lotus pond with a tap-to-open cover, six ceremony cards and RSVP.",
+   "live": "",
+   "type": "hindu",
+   "names": false
+  },
+  {
+   "name": "lotus-royale",
+   "title": "Lotus Royale",
+   "about": "The paper-cut lotus design in rich magenta, with six ceremony cards and RSVP.",
+   "live": "",
+   "type": "hindu",
+   "names": false
+  },
+  {
+   "name": "roshni",
+   "title": "Light the Diya",
+   "about": "Guests tap a diya to light the invitation. English and हिन्दी, events, WhatsApp RSVP.",
+   "live": "",
+   "type": "hindu",
+   "names": false
+  },
+  {
+   "name": "shagun-chakshu",
+   "title": "Royal in 7 Languages",
+   "about": "Envelope opening, and the whole invitation in 7 languages. Events, countdown and map.",
+   "live": "",
+   "type": "hindu",
+   "names": false
+  },
+  {
+   "name": "meera-arjun",
+   "title": "Jaipur Palace",
+   "about": "A Ganesh film opens a royal palace invitation. Events, music and RSVP.",
+   "live": "",
+   "type": "hindu",
+   "names": false
+  },
+  {
+   "name": "rushikesh-prajakta",
+   "title": "Caricature Celebrations",
+   "about": "Envelope, scratch card, countdown and five event cards with caricatures of the couple.",
+   "live": "",
+   "type": "hindu",
+   "names": false
+  },
+  {
+   "name": "khushi-pranay",
+   "title": "Jain Resort Wedding",
+   "about": "Envelope with a wax seal, Jain blessings, scratch card for the date, five events and a map.",
+   "live": "",
+   "type": "hindu",
+   "names": false
+  },
+  {
+   "name": "roopa-anoop",
+   "title": "Our Love Story",
+   "about": "Your story as a timeline with a chat, a photo gallery and the wedding events.",
+   "live": "",
+   "type": "hindu",
+   "names": false
+  },
+  {
+   "name": "praveen-varsha",
+   "title": "Temple Gopuram",
+   "about": "Carved temple doors open to a gopuram behind a floral arch. Ganesh blessing, events over two days.",
+   "live": "",
+   "type": "hindu",
+   "names": false
+  },
+  {
+   "name": "sachin-aparna",
+   "title": "Madurai Celebration",
+   "about": "A lilac envelope with a wax seal opens a South Indian invitation: events, memories, music and RSVP.",
+   "live": "",
+   "type": "hindu",
+   "names": false
+  },
+  {
+   "name": "arun-aasha",
+   "title": "Tamil Painted Card",
+   "about": "Carved doors with a garland open to a painted invitation card with Tamil touches, timeline, calendar and maps.",
+   "live": "",
+   "type": "hindu",
+   "names": false
+  },
+  {
+   "name": "hemnath-hemasri",
+   "title": "Thirukkural",
+   "about": "Tamil heading and a Thirukkural verse, event videos, countdown and maps.",
+   "live": "",
+   "type": "hindu",
+   "names": false
+  },
+  {
+   "name": "ritesh-reet",
+   "title": "Illustrated Scroll",
+   "about": "A wax-sealed envelope opens a long hand-illustrated invitation.",
+   "live": "",
+   "type": "hindu",
+   "names": false
+  },
+  {
+   "name": "nitish-yasaswini",
+   "title": "Cinematic Story",
+   "about": "A cinematic invitation: temple at sunset, photos, films and the wedding events.",
+   "live": "",
+   "type": "hindu",
+   "names": false
+  },
+  {
+   "name": "nikah-template",
+   "title": "Nikah \u0026 Walima",
+   "about": "Envelope with a wax seal, Bismillah, families, scratch-to-reveal date, countdown, Nikah and Walima.",
+   "live": "",
+   "type": "muslim",
+   "names": false
+  },
+  {
+   "name": "nihlah-rafi",
+   "title": "Nikkah Elegance",
+   "about": "Bismillah opening, monogram, Nikkah and reception cards with calendar and map buttons.",
+   "live": "",
+   "type": "muslim",
+   "names": false
+  },
+  {
+   "name": "suraj-libina",
+   "title": "Lakeside Watercolour",
+   "about": "Envelope film by a watercolour lake, scratch card, countdown, families, story and church schedule.",
+   "live": "",
+   "type": "christian",
+   "names": true
+  },
+  {
+   "name": "shebatini-isaac",
+   "title": "Church Wedding",
+   "about": "Monogram opening, church ceremony and reception, dress code and countdown.",
+   "live": "",
+   "type": "christian",
+   "names": false
+  }
+ ],
+ "tabs": [
+  {
+   "key": "hindu",
+   "label": "Hindu Wedding"
+  },
+  {
+   "key": "muslim",
+   "label": "Muslim Wedding"
+  },
+  {
+   "key": "christian",
+   "label": "Christian Wedding"
+  },
+  {
+   "key": "all",
+   "label": "All designs"
+  }
+ ],
+ "designs_base": "../wedding-invitation-demo/"
+}</script>
+
+<div class="intro" id="intro">
+  <p class="to" id="i-to"></p>
+  <p class="who" id="i-who"></p>
+  <p class="from" id="i-from"></p>
+  <div class="env" id="env">
+    <div class="back"></div>
+    <div class="card" id="i-card"></div>
+    <div class="pocket"></div>
+    <div class="flap"></div>
+    <button class="seal" id="seal" type="button"></button>
+  </div>
+  <p class="hint" id="i-hint">Tap the seal to open</p>
+</div>
+
+<div class="brand" id="brand"></div>
+
+<header class="wrap letter">
+  <p class="hi" id="l-hi"></p>
+  <h1 id="l-names"></h1>
+  <div class="rule"></div>
+  <p class="count" id="l-count"></p>
+  <p class="date" id="l-date"></p>
+  <p class="note" id="l-note"></p>
+</header>
+
+<section class="wrap" id="s-designs">
+  <h2 id="d-title"></h2>
+  <p class="sub" id="d-sub"></p>
+  <div class="tabs-wrap" id="tabs-wrap" hidden><nav class="tabs" id="tabs-bar" role="tablist" aria-label="Type of wedding"></nav></div>
+  <p class="dcount" id="d-count" hidden></p>
+  <div class="designs" id="designs"></div>
+</section>
+
+<section class="wrap" id="s-family">
+  <div class="family">
+    <h2>Show Mummy-Papa</h2>
+    <p class="sub">See how your relatives will be greeted by name, then send it to the family group so everyone can help you choose.</p>
+    <form class="row" id="fam-form">
+      <input id="fam-name" aria-label="Family or guest name" autocomplete="off">
+      <button class="btn solid" type="submit">See it as a guest</button>
+    </form>
+    <div class="row"><a class="btn" id="fam-wa" href="#" target="_blank" rel="noopener">Send to the family on WhatsApp</a></div>
+  </div>
+</section>
+
+<footer class="wrap foot">
+  <p id="f-text"></p>
+  <a class="btn solid" id="f-ask" href="#" target="_blank" rel="noopener">Message us on WhatsApp</a>
+  <small id="f-brand"></small>
+</footer>
+
+<div class="viewer" id="viewer" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="v-title">
+  <div class="bar">
+    <button class="back" id="v-back" type="button" aria-label="Back to your preview"><span aria-hidden="true">&#8592;</span><span class="txt">Back</span></button>
+    <button class="nav" id="v-prev" type="button" aria-label="Previous design">&#8249;</button>
+    <div class="title"><b id="v-title"></b><span id="v-pos"></span></div>
+    <button class="nav" id="v-next" type="button" aria-label="Next design">&#8250;</button>
+    <button class="view" id="v-view" type="button">Full width</button>
+    <button class="pick" id="v-pick" type="button"><span aria-hidden="true">&#9825;</span><span id="v-pick-text"></span></button>
+  </div>
+  <div class="stage phone-view" id="stage">
+    <div class="loading" id="v-loading"><div class="spin"></div><span id="v-loading-text"></span></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  'use strict';
+  var C = JSON.parse(document.getElementById('client').textContent);
+  var $ = function (id) { return document.getElementById(id); };
+  var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  // ---------- the link: no names readable in the address ----------
+  // Names, date, city, family and the guest's name travel as one code: invite/?Hc3kq1Zb… — made by this page.
+  // Plain values (?groom=Amit&bride=Neha&date=10-02-2027&city=…&family=…&to=…) still work for you: the page reads
+  // them, then puts the code in the address bar instead, so the link you copy and send shows no names. Every link the
+  // page makes (family, guest, WhatsApp) uses the code too. The code is scrambled, not a secret: this page has to
+  // read it back, so someone who studies the page's code could do the same.
+  var KEY = [0x5a, 0x13, 0xc7, 0x2e, 0x91, 0x6b, 0x3d, 0xa4];
+  var FIELDS = ['groom', 'bride', 'date', 'city', 'family', 'to', 'show', 'tab'];   // add new ones only at the end
+  function encodeLink(o) {
+    var parts = ['1'].concat(FIELDS.map(function (k) { return o[k] || ''; }));
+    while (parts.length > 1 && !parts[parts.length - 1]) parts.pop();
+    var bytes = new TextEncoder().encode(parts.join('\u001f')), s = '';
+    for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i] ^ KEY[i % KEY.length]);
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function decodeLink(code) {
+    try {
+      var s = atob(code.replace(/-/g, '+').replace(/_/g, '/')), bytes = new Uint8Array(s.length);
+      for (var i = 0; i < s.length; i++) bytes[i] = s.charCodeAt(i) ^ KEY[i % KEY.length];
+      var parts = new TextDecoder('utf-8', { fatal: true }).decode(bytes).split('\u001f');
+      if (parts[0] !== '1') return null;
+      var o = {}; FIELDS.forEach(function (k, i) { o[k] = parts[i + 1] || ''; });
+      return o;
+    } catch (e) { return null; }
+  }
+  var params = new URLSearchParams(location.search);
+  var rawQuery = location.search.slice(1);
+  var fromCode = rawQuery && rawQuery.indexOf('=') < 0 ? decodeLink(rawQuery) : null;
+  function param(a, b) {
+    if (fromCode) return fromCode[a] || '';
+    return params.get(a) || (b && params.get(b)) || '';
+  }
+
+  // ---------- who is looking: the couple, or a guest (to = Sharma Family) ----------
+  var guest = String(param('to')).replace(/[<>"\\{}]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
+
+  // ---------- a couple from the link: ?groom=Rahul&bride=Priya&date=14-03-2027 (optional &city=Jaipur&family=Sharma%20Family) ----------
+  // Same rules as the designs' wedding-link.js (groom/g, bride/b, date/d), so this page and every design show the same couple.
+  function cleanName(s) {
+    s = String(s || '').replace(/[<>"\\{}`\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
+    return s.replace(/(^|[\s\-])([a-z\u00e0-\u00fe])/g, function (m, a, b) { return a + b.toUpperCase(); });
+  }
+  function isoDay(s) {   // YYYY-MM-DD or DD-MM-YYYY (- / .) -> YYYY-MM-DD, or '' when it is not a real date
+    var m = /^\s*(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/.exec(s), y, mo, d;
+    if (m) { y = +m[1]; mo = +m[2]; d = +m[3]; } else {
+      m = /^\s*(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})\s*$/.exec(s);
+      if (!m) return '';
+      d = +m[1]; mo = +m[2]; y = +m[3];
+    }
+    var x = new Date(Date.UTC(y, mo - 1, d));
+    if (y < 1900 || x.getUTCFullYear() !== y || x.getUTCMonth() !== mo - 1 || x.getUTCDate() !== d) return '';
+    return y + '-' + (mo < 10 ? '0' : '') + mo + '-' + (d < 10 ? '0' : '') + d;
+  }
+  var L ={ groom: cleanName(param('groom', 'g')), bride: cleanName(param('bride', 'b')), date: isoDay(param('date', 'd')),
+            city: cleanName(param('city')), family: cleanName(param('family')) };
+  if (L.groom || L.bride) {   // another couple: nothing of the file's couple (city, family, personal note) stays
+    C.groom = L.groom || C.groom; C.bride = L.bride || C.bride; C.city = L.city; C.family = L.family; C.note = '';
+  } else { if (L.city) C.city = L.city; if (L.family) C.family = L.family; }
+  if (L.date) C.date = L.date;
+
+  // which designs (show = design names, comma between; none = all of them) and which tab the page opens on
+  var ALL = C.designs, TABS = C.tabs || [], picked = [];
+  String(param('show', 'pick')).split(',').forEach(function (s) {
+    s = s.trim().toLowerCase();
+    if (s && picked.indexOf(s) < 0 && ALL.some(function (d) { return d.name === s; })) picked.push(s);
+  });
+  var D0 = picked.length ? picked.map(function (n) { return ALL.filter(function (d) { return d.name === n; })[0]; }) : ALL;
+  L.show = picked.join(',');
+  var wantTab = String(param('tab', 'type')).trim().toLowerCase();
+  L.tab = TABS.some(function (t) { return t.key === wantTab; }) ? wantTab : '';
+  function hasNames(d) { return d.names !== false; }   // the designs that show the couple's names and date
+  var allNames = D0.every(hasNames), someNames = D0.some(hasNames);
+
+  // the couple's part of the link, kept (as the code) in every link this page makes (guest links, WhatsApp messages)
+  var hasCouple = !!(L.groom || L.bride || L.date || L.city || L.family || L.show || L.tab);
+  function pageBase() { return location.href.replace(/[?#].*$/, ''); }
+  function linkFor(to) {
+    if (!hasCouple && !to) return pageBase();
+    return pageBase() + '?' + encodeLink({ groom: L.groom, bride: L.bride, date: L.date, city: L.city, family: L.family,
+                                           to: to || '', show: L.show, tab: L.tab });
+  }
+  // the address bar shows the code, never the names (plain values, or anything else after "?", are replaced)
+  if (rawQuery) {
+    var tidy = linkFor(guest);
+    if (tidy !== pageBase() + location.search) history.replaceState(history.state, '', tidy + location.hash);
+  }
+
+  var first =C.order === 'bride first' ? C.bride : C.groom, second = C.order === 'bride first' ? C.groom : C.bride;
+  var names = first + ' & ' + second;
+  var initials = first.charAt(0).toUpperCase() + '&' + second.charAt(0).toUpperCase();
+
+  function day(iso) { var p = iso.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function longDate(iso) { return day(iso).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); }
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var daysLeft = Math.round((day(C.date) - today) / 86400000);
+
+  function pageLink() { return linkFor(''); }
+  if ((L.groom || L.bride || L.date) && !guest) document.title = names + ' · Your invitation preview';
+  function wa(number, text) { return 'https://wa.me/' + String(number || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(text); }
+  var when = longDate(C.date) + (C.city ? ', ' + C.city : '');
+
+  // ---------- opening ----------
+  if (guest) {
+    $('i-to').textContent = 'Dear';
+    $('i-who').textContent = guest;
+    $('i-from').textContent = names + ' invite you';
+  } else {
+    $('i-to').textContent = 'For';
+    $('i-who').textContent = names;
+    $('i-from').textContent = 'Your invitation preview, made with love by ' + C.brand;
+  }
+  $('i-card').textContent = names;
+  $('seal').textContent = initials;
+  $('seal').setAttribute('aria-label', 'Open the ' + (guest ? 'invitation' : 'invitation preview'));
+
+  function petals() {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var colors = ['#e07a8b', '#f0a35e', '#f6c453', '#d9536a'];
+    for (var i = 0; i < 22; i++) {
+      var p = el('i', 'petal');
+      p.style.left = (Math.random() * 100) + 'vw';
+      p.style.background = colors[i % colors.length];
+      p.style.setProperty('--drift', (Math.random() * 120 - 60) + 'px');
+      p.style.animationDuration = (4 + Math.random() * 3) + 's';
+      p.style.animationDelay = (Math.random() * 1.6) + 's';
+      document.body.appendChild(p);
+      setTimeout(function (x) { return function () { x.remove(); }; }(p), 9000);
+    }
+  }
+  var opened = false;
+  function openEnvelope(instant) {
+    if (opened) return; opened = true;
+    if (instant) { $('intro').remove(); document.body.classList.remove('locked'); return; }
+    $('intro').classList.add('opening');
+    $('env').classList.add('open');
+    $('i-hint').textContent = '';
+    setTimeout(function () { $('intro').classList.add('gone'); document.body.classList.remove('locked'); petals(); }, 1900);
+    setTimeout(function () { var i = $('intro'); if (i) i.remove(); }, 2800);
+  }
+  $('seal').addEventListener('click', function () { openEnvelope(false); });
+
+  // ---------- the letter ----------
+  $('brand').textContent = C.brand + (guest ? '' : ' · made for you');
+  $('f-brand').textContent = C.brand;
+  var h1 = $('l-names');
+  h1.appendChild(document.createTextNode(first));
+  h1.appendChild(el('span', 'amp', '&'));
+  h1.appendChild(document.createTextNode(second));
+  var count = $('l-count');
+  if (guest) {
+    $('l-hi').textContent = 'Dear ' + guest + ', with joy';
+    document.title = names + ' · You are invited';
+  } else {
+    $('l-hi').textContent = 'Congratulations,';
+  }
+  if (daysLeft > 1) {
+    count.appendChild(el('b', null, String(daysLeft)));
+    count.appendChild(el('span', null, guest ? 'days to go' : 'days to your wedding' + (C.city ? ' in ' + C.city : '')));
+  } else if (daysLeft === 1) count.appendChild(el('span', null, 'The wedding is tomorrow!'));
+  else if (daysLeft === 0) count.appendChild(el('span', null, 'Today is the wedding day!'));
+  else count.appendChild(el('span', null, 'Congratulations on the wedding!'));
+  $('l-date').textContent = when;
+  if (guest) $('l-note').textContent = names + ' invite you to celebrate their wedding with them. They are choosing their invitation — have a look and tell them which one you like.';
+  else $('l-note').textContent = C.note || (allNames
+    ? 'We made ' + D0.length + ' invitations for your wedding. Each one already has your names and date.'
+    : 'Here are ' + D0.length + ' invitation designs for your wedding. Those marked ♥ Your names already show your names and date.');
+
+  // ---------- the designs ----------
+  // D0 = every design on this page, D = the ones in the open tab (tabs only when D0 has more than one kind of wedding)
+  function inTab(key) { return D0.filter(function (d) { return key === 'all' || d.type === key; }); }
+  function tabLabel(key) { var t = TABS.filter(function (x) { return x.key === key; })[0]; return t ? t.label : ''; }
+  var kinds = TABS.filter(function (t) { return t.key !== 'all' && inTab(t.key).length; }).length;
+  var tab = L.tab && inTab(L.tab).length ? L.tab : (kinds > 1 ? TABS.filter(function (t) { return inTab(t.key).length; })[0].key : 'all');
+  var D = inTab(tab);
+  if (D0.length > 4) $('s-designs').classList.add('many');
+  $('d-title').textContent = guest ? 'Help them choose' : D0.length + (D0.length === 1 ? ' invitation' : ' invitations') + (allNames ? ' made for you' : ' to choose from');
+  $('d-sub').textContent = guest
+    ? (allNames ? 'Each design already shows their names.' : 'Designs marked \u2665 Their names already show their names.') +
+      ' Tap one to open it, then \u2661 We like this to tell them.'
+    : (allNames ? 'Each one already shows your names and date.'
+                : someNames ? 'Designs marked \u2665 Your names already show your names and date; the others show sample names until you choose one.'
+                            : 'The designs show sample names until you choose one.') +
+      ' Tap a design to open it, just as your guests will, then \u2661 Choose this.';
+  var bar = $('tabs-bar'), tabButtons = {};
+  if (kinds > 1) {
+    $('tabs-wrap').hidden = false;
+    $('designs').setAttribute('role', 'tabpanel');
+    TABS.forEach(function (t) {
+      var n = inTab(t.key).length;
+      if (!n) return;
+      var b = el('button', 'tab'); b.type = 'button'; b.id = 'tab-' + t.key;
+      b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'designs');
+      var sp = t.label.indexOf(' '), lbl = el('span', null, sp < 0 ? t.label : t.label.slice(0, sp));
+      if (sp >= 0) lbl.appendChild(el('span', 'rest', t.label.slice(sp)));   // on a phone only "Hindu", "Muslim", \u2026
+      b.appendChild(lbl); b.appendChild(el('span', 'n', String(n)));
+      b.addEventListener('click', function () { setTab(t.key, true); });
+      bar.appendChild(b); tabButtons[t.key] = b;
+    });
+    bar.addEventListener('keydown', function (e) {   // arrow keys move between tabs
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var keys = Object.keys(tabButtons), i = keys.indexOf(tab) + (e.key === 'ArrowRight' ? 1 : -1);
+      var k = keys[(i + keys.length) % keys.length]; setTab(k, true); tabButtons[k].focus();
+    });
+  }
+  function setTab(key, scroll) {
+    tab = key; D = inTab(key);
+    Object.keys(tabButtons).forEach(function (k) {
+      tabButtons[k].setAttribute('aria-selected', k === key ? 'true' : 'false');
+      tabButtons[k].tabIndex = k === key ? 0 : -1;
+    });
+    if (tabButtons[key]) $('designs').setAttribute('aria-labelledby', 'tab-' + key);
+    var withNames = D.filter(hasNames).length;
+    $('d-count').textContent = kinds > 1
+      ? D.length + (D.length === 1 ? ' design' : ' designs') + (key === 'all' ? '' : ' \u00b7 ' + tabLabel(key)) +
+        (withNames && withNames < D.length ? ' \u00b7 ' + withNames + ' with ' + (guest ? 'their' : 'your') + ' names' : '')
+      : '';
+    $('d-count').hidden = !$('d-count').textContent;
+    drawCards();
+    var top = $('designs').getBoundingClientRect().top + window.scrollY - 90;
+    if (scroll && window.scrollY > top) window.scrollTo({ top: top, behavior: 'smooth' });
+    if (tabButtons[key]) tabButtons[key].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+  function drawCards() {   // a phone-shaped card per design, as on the choose page; choosing is in the viewer's top bar
+    var box = $('designs'); box.textContent = '';
+    D.forEach(function (d, i) {
+      var b = el('button', 'dcard'); b.type = 'button'; b.setAttribute('aria-label', 'Open ' + d.title);
+      var ph = el('div', 'phone');
+      var img = el('img'); img.src = 'thumbs/' + d.name + '.jpg'; img.alt = ''; img.width = 412; img.height = 915;
+      img.loading = i < 6 ? 'eager' : 'lazy'; ph.appendChild(img);
+      ph.appendChild(el('span', 'open', hasNames(d) ? (guest ? 'See it with their names' : 'See it with your names') : 'Open design'));
+      if (hasNames(d)) ph.appendChild(el('span', 'mine', '\u2665 ' + (guest ? 'Their names' : 'Your names')));
+      b.appendChild(ph);
+      b.appendChild(el('h3', null, d.title));
+      b.appendChild(el('p', null, d.about));
+      b.addEventListener('click', function () { show(i, true); });
+      box.appendChild(b);
+    });
+  }
+  setTab(tab, false);
+  function choose(i) {
+    var d = D[i], text;
+    if (guest) text = 'We like "' + d.title + '" for ' + names + "'s wedding invitation! " + pageLink() + '#' + d.name;
+    else text = 'Hi! We are ' + names + ' (wedding ' + when + '). We choose the design "' + d.title + '" from our preview: ' + pageLink();
+    // a guest sends it to the couple (WhatsApp asks which chat); the couple sends it to the shop
+    window.open(wa(guest ? '' : C.seller_whatsapp, text), '_blank', 'noopener');
+  }
+
+  // ---------- family ----------
+  if (guest) $('s-family').hidden = true;
+  $('fam-name').value = C.family || '';
+  $('fam-name').placeholder = C.family || 'Sharma Family';
+  function guestLink(n) { return linkFor(n); }
+  function updateFamily() {
+    var n = $('fam-name').value.trim() || C.family || 'Family';
+    $('fam-wa').href = wa('', 'Look! Our wedding invitation preview. Help us choose the design: ' + guestLink(n));
+  }
+  $('fam-name').addEventListener('input', updateFamily); updateFamily();
+  $('fam-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var n = $('fam-name').value.trim() || C.family || 'Family';
+    window.open(guestLink(n), '_blank', 'noopener');
+  });
+
+  // ---------- footer ----------
+  if (guest) {
+    $('f-text').textContent = 'Want an invitation like this for your own family? We would love to make one.';
+    $('f-ask').href = wa(C.seller_whatsapp, 'Hi! I saw ' + names + "'s invitation preview and would like one too.");
+  } else {
+    $('f-text').textContent = 'This preview was made only for you and is not listed anywhere. Questions about a design, your functions or the price? Just ask.';
+    $('f-ask').href = wa(C.seller_whatsapp, 'Hi! We are ' + names + ' (wedding ' + when + '). We have a question about our preview: ' + pageLink());
+  }
+
+  // ---------- viewer: a design inside this page ----------
+  // designs_base set (the online page): the designs sit in that folder next to this page, e.g. ../wedding-invitation-demo/.
+  // Otherwise: on this computer (serve.cmd) the folders two levels up; anywhere else, their live addresses.
+  var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  function designUrl(d) {
+    var base = C.designs_base ? new URL(C.designs_base + d.name + '/', location.href).href
+             : local ? new URL('../../' + d.name + '/', location.href).href : d.live;
+    if (!hasNames(d)) return base;   // this design cannot take names from its address
+    return base + '?groom=' + encodeURIComponent(C.groom) + '&bride=' + encodeURIComponent(C.bride) + '&date=' + C.date;
+  }
+  var viewer = $('viewer'), stage = $('stage'), loading = $('v-loading'), current = -1, frame = null, lastFocus = null;
+  $('v-pick-text').textContent = guest ? 'We like this' : 'Choose this';
+  function show(i, push) {
+    i = (i + D.length) % D.length;
+    var d = D[i];
+    if (current < 0) lastFocus = document.activeElement;
+    current = i;
+    $('v-title').textContent = d.title;
+    $('v-pos').textContent = (i + 1) + ' of ' + D.length + (kinds > 1 && tab !== 'all' ? ' · ' + tabLabel(tab) : '');
+    $('v-loading-text').textContent = 'Opening ' + d.title + '…';
+    loading.classList.remove('done');
+    if (frame) frame.remove();
+    frame = document.createElement('iframe');
+    frame.title = d.title;
+    frame.allow = 'autoplay; fullscreen; clipboard-write; web-share';
+    frame.addEventListener('load', function () { loading.classList.add('done'); });
+    frame.src = designUrl(d);
+    stage.insertBefore(frame, loading);
+    viewer.classList.add('on'); document.body.classList.add('viewing');
+    var hash = '#' + d.name, pushed = !!(history.state && history.state.pushed);
+    if (push && location.hash !== hash) history.pushState({ design: d.name, pushed: true }, '', hash);
+    else history.replaceState({ design: d.name, pushed: pushed }, '', hash);
+    viewer.focus({ preventScroll: true });
+  }
+  function hide() {
+    if (frame) { frame.remove(); frame = null; }   // stops the design's music and films
+    viewer.classList.remove('on'); document.body.classList.remove('viewing');
+    current = -1;
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  function fromHash() {
+    var name = decodeURIComponent(location.hash.slice(1));
+    var d = D0.filter(function (x) { return x.name === name; })[0];
+    if (!d) { if (current >= 0) hide(); return; }
+    if (D.indexOf(d) < 0) setTab(kinds > 1 && inTab(d.type).length ? d.type : 'all', false);   // a design of another tab opens that tab
+    var i = D.indexOf(d);
+    if (i !== current) show(i, false);
+  }
+  $('v-back').addEventListener('click', function () {
+    if (history.state && history.state.pushed) history.back();
+    else { history.replaceState(null, '', location.href.replace(/#.*$/, '')); hide(); }
+  });
+  $('v-prev').addEventListener('click', function () { show(current - 1, false); });
+  $('v-next').addEventListener('click', function () { show(current + 1, false); });
+  $('v-view').addEventListener('click', function () { this.textContent = stage.classList.toggle('phone-view') ? 'Full width' : 'Phone view'; });
+  $('v-pick').addEventListener('click', function () { choose(current); });
+  window.addEventListener('popstate', fromHash);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && current >= 0) $('v-back').click(); });
+  if (location.hash.length > 1) { openEnvelope(true); fromHash(); }   // a link to one design skips the envelope
+})();
+</script>
+</body>
+</html>
