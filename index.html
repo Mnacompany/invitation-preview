@@ -6054,7 +6054,7 @@
   // page makes (family, guest, WhatsApp) uses the code too. The code is scrambled, not a secret: this page has to
   // read it back, so someone who studies the page's code could do the same.
   var KEY = [0x5a, 0x13, 0xc7, 0x2e, 0x91, 0x6b, 0x3d, 0xa4];
-  var FIELDS = ['groom', 'bride', 'date', 'city', 'family', 'to', 'show', 'tab'];   // add new ones only at the end
+  var FIELDS = ['groom', 'bride', 'date', 'city', 'family', 'to', 'show', 'tab', 'open'];   // add new ones only at the end
   function encodeLink(o) {
     var parts = ['1'].concat(FIELDS.map(function (k) { return o[k] || ''; }));
     while (parts.length > 1 && !parts[parts.length - 1]) parts.pop();
@@ -6123,11 +6123,15 @@
   // the couple's part of the link, kept (as the code) in every link this page makes (guest links, WhatsApp messages)
   var hasCouple = !!(L.groom || L.bride || L.date || L.city || L.family || L.show || L.tab);
   function pageBase() { return location.href.replace(/[?#].*$/, ''); }
-  function linkFor(to) {
-    if (!hasCouple && !to) return pageBase();
+  function linkFor(to, open) {   // open = a design the link opens straight away (the link "Choose this" sends)
+    if (!hasCouple && !to && !open) return pageBase();
     return pageBase() + '?' + encodeLink({ groom: L.groom, bride: L.bride, date: L.date, city: L.city, family: L.family,
-                                           to: to || '', show: L.show, tab: L.tab });
+                                           to: to || '', show: L.show, tab: L.tab, open: open || '' });
   }
+  // a link with a design to open: that design opens at once (as "#name" does), not the page with all designs
+  var wantOpen = String(param('open')).trim().toLowerCase();
+  if (location.hash.length < 2 && D0.some(function (d) { return d.name === wantOpen; }))
+    history.replaceState(history.state, '', location.href.replace(/#.*$/, '') + '#' + wantOpen);
   // the address bar shows the code, never the names (plain values, or anything else after "?", are replaced)
   if (rawQuery) {
     var tidy = linkFor(guest);
@@ -6301,9 +6305,9 @@
   }
   setTab(tab, false);
   function choose(i) {
-    var d = D[i], text;
-    if (guest) text = 'We like "' + d.title + '" for ' + names + "'s wedding invitation! " + pageLink() + '#' + d.name;
-    else text = 'Hi! We are ' + names + ' (wedding ' + when + '). We choose the design "' + d.title + '" from our preview: ' + pageLink();
+    var d = D[i], text, link = linkFor('', d.name);   // the link opens the chosen design, not the page with all of them
+    if (guest) text = 'We like "' + d.title + '" for ' + names + "'s wedding invitation! " + link;
+    else text = 'Hi! We are ' + names + ' (wedding ' + when + '). We choose the design "' + d.title + '": ' + link;
     // a guest sends it to the couple (WhatsApp asks which chat); the couple sends it to the shop
     window.open(wa(guest ? '' : C.seller_whatsapp, text), '_blank', 'noopener');
   }
