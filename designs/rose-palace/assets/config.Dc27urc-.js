@@ -1,0 +1,1 @@
+var e=``,t=`919714257330`,n=`Hi, I would like this invitation design. Please tell me more.`,r=(e=n)=>`https://wa.me/${t}?text=${encodeURIComponent(e)}`;export{r as n,e as t};

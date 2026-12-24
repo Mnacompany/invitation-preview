@@ -1,0 +1,1 @@
+var e=`./assets/tamil-temple-bgm.fI4D5d3w.mp3`;export{e as t};

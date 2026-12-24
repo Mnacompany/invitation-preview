@@ -1,0 +1,1 @@
+var e=`./assets/ganesha-logo.CUv5rHt8.webp`;export{e as t};

@@ -1,0 +1,1 @@
+var e=`./assets/bg-music-a-thousand-years.D0arnM8_.mp3`;export{e as t};

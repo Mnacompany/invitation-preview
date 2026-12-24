@@ -1,0 +1,78 @@
+/* The trigger shares the existing footer or the announcement's toolbar.
+   Keep the programme independent of each template's fixed-height scene. */
+:is(.ea-programme-trigger,#ea-celebrations) {
+  --ea-ink:#26374d; --ea-paper:#fffaf0; --ea-gold:#986b32;
+}
+:is(.ea-programme-trigger,#ea-celebrations):is([data-theme=morbagh],[data-theme=postmark],[data-theme=jasmine-fan]){
+  --ea-ink:#18463e;--ea-paper:#fff9e9;--ea-gold:#916222;
+}
+:is(.ea-programme-trigger,#ea-celebrations):is([data-theme=kudmai],[data-theme=rosewater],[data-theme=first-frame],[data-theme=serenade]){
+  --ea-ink:#612b38;--ea-paper:#fff7f0;--ea-gold:#965131;
+}
+:is(.ea-programme-trigger,#ea-celebrations):is([data-theme=skywish],[data-theme=phuljhari],[data-theme=snowfall]){
+  --ea-ink:#363054;--ea-paper:#fffbfa;--ea-gold:#8a5c37;
+}
+main[data-scene] > button.ea-programme-trigger,.top-nav-bar button.ea-programme-trigger{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  width:max-content;max-width:48%;height:auto;min-height:44px;padding:8px 16px;
+  z-index:7;pointer-events:auto;touch-action:manipulation;cursor:pointer;
+  appearance:none;color:var(--ea-ink);background:var(--ea-paper);border:1px solid #ceb38a;
+  border-radius:40px;box-shadow:0 3px 16px #22111929,inset 0 0 0 3px var(--ea-paper),inset 0 0 0 4px #b0894f46;
+  font:normal 500 clamp(14px,4.1cqw,17px)/1.1 Georgia,serif;letter-spacing:0;text-transform:none;
+}
+main[data-scene] > button.ea-programme-trigger{
+  position:absolute;left:50%;top:auto;transform:translateX(-50%);bottom:max(1.5%,env(safe-area-inset-bottom));
+}
+main[data-scene]:not([data-scene=open]) > button.ea-programme-trigger{display:none}
+:is(#pearl-vow,#first-frame)[data-scene] > button.ea-programme-trigger{left:44%;padding-inline:11px;font-size:14px}
+/* These designs place both existing links on the same baseline as sound and
+   replay. Reserve a full row for the programme only while it is available. */
+:is(#skywish,#serenade,#postmark,#snowfall,#morbagh,#phuljhari,#kudmai).ea-has-programme #details{
+  bottom:calc(max(1.5%,env(safe-area-inset-bottom)) + 48px);
+  text-shadow:0 1px 4px #1d110f,0 1px 10px #1d110fb0;
+}
+#rosewater.ea-has-programme #details{
+  bottom:max(8.5%,calc(env(safe-area-inset-bottom) + 49px));top:75%;gap:.8em
+}
+@media(max-height:560px) and (min-aspect-ratio:8/5){
+  main[data-scene] > button.ea-programme-trigger{left:auto;right:max(60px,11%);bottom:max(2%,env(safe-area-inset-bottom));transform:none}
+  /* Keep 8px beside the 44px sound button at its own landscape inset. */
+  :is(#jasmine-fan,#rosewater) > button.ea-programme-trigger{right:max(60px,11%,calc(3.5cqw + 52px))}
+  :is(#skywish,#serenade,#postmark,#snowfall,#morbagh,#phuljhari).ea-has-programme #details{bottom:4%;text-shadow:none}
+  :is(#skywish,#serenade,#postmark,#snowfall,#morbagh,#phuljhari) > button.ea-programme-trigger{right:calc(2.1cqw + 108px)}
+  #rosewater.ea-has-programme #details{top:54%}
+}
+@media(max-height:560px) and (min-aspect-ratio:1/1){
+  #pearl-vow[data-scene] > button.ea-programme-trigger{top:4%;left:23%;right:auto;bottom:auto;transform:translateX(-50%)}
+}
+#ea-celebrations {
+  box-sizing:border-box;position:fixed;inset:0;z-index:99999;width:min(92%,440px);
+  height:fit-content;max-width:none;max-height:86vh;max-height:86dvh;margin:auto;
+  overflow:hidden;padding:6px;color:var(--ea-ink);background:var(--ea-paper);border:1px solid #c9a871;
+  box-shadow:0 14px 44px #28101038,0 0 0 100vmax #140f205e;border-radius:19px;
+  text-align:center;font:400 17px/1.37 Georgia,serif;letter-spacing:0;text-transform:none;
+  white-space:normal;pointer-events:auto;isolation:isolate;color-scheme:light;
+}
+#ea-celebrations:not([open]){display:none}
+#ea-celebrations[open]{display:flex;flex-direction:column}
+#ea-celebrations::backdrop{background:#1e16251a;backdrop-filter:blur(5px)}
+#ea-celebrations *{box-sizing:border-box}
+#ea-celebrations header{position:relative;inset:auto;display:flex;flex:none;align-items:center;justify-content:center;
+  border:1px solid #c7a46b88;border-bottom:none;border-radius:13px 13px 0 0;padding:15px 45px 12px;min-height:62px}
+#ea-celebrations h2,#ea-celebrations h3{position:static;display:block;margin:0;color:var(--ea-ink);font:normal 400 clamp(22px,6.3vw,28px)/1.18 Georgia,serif;letter-spacing:-.035em;text-transform:none}
+#ea-celebrations header button{position:absolute;inset:50% 1px auto auto;transform:translateY(-50%);
+  display:grid;place-items:center;width:44px;height:44px;border:0;background:none;cursor:pointer;color:var(--ea-ink);font:26px/1 system-ui}
+#ea-celebrations ol{position:static;margin:0;list-style:none;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
+  border:1px solid #c7a46b88;border-top:none;border-radius:0 0 13px 13px;padding:0 6%;min-height:0}
+#ea-celebrations li{display:block;position:relative;padding:21px 0;border-top:1px solid #c7a46b77;overflow-wrap:anywhere}
+#ea-celebrations li::before{position:absolute;content:"";left:50%;top:0;transform:translate(-50%,-50%) rotate(45deg);width:6px;height:6px;background:var(--ea-gold);box-shadow:0 0 0 5px var(--ea-paper)}
+#ea-celebrations h3{font-size:1.43em;font-style:italic;text-wrap:balance;white-space:pre-line}
+#ea-celebrations .ea-when{display:flex;justify-content:center;gap:4px 14px;flex-wrap:wrap;font:500 14px/1.4 system-ui;color:var(--ea-gold);margin-bottom:7px}
+#ea-celebrations p{position:static;margin:6px 0 0;display:block;color:inherit;white-space:pre-line;line-height:1.35;font-size:1em}
+#ea-celebrations [data-ea-event-field=address],#ea-celebrations [data-ea-event-field=description]{font:400 15px/1.45 system-ui}
+#ea-celebrations a{display:inline-flex;min-height:44px;align-items:center;padding:0 12px;font:500 15px/1.2 system-ui;color:var(--ea-ink);text-decoration:underline;text-underline-offset:4px}
+#ea-celebrations :focus-visible,button.ea-programme-trigger:focus-visible{outline:2px solid var(--ea-ink);outline-offset:-3px}
+@media(prefers-reduced-motion:no-preference){
+  #ea-celebrations[open]{animation:ea-programme-arrive .42s cubic-bezier(.2,.67,.22,1) both}
+  @keyframes ea-programme-arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+}

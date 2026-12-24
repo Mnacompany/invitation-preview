@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head><script>if(/\/index\.html$/.test(location.pathname))history.replaceState(null,"",location.pathname.replace(/index\.html$/,"")+location.search+location.hash)</script>
+    <meta charset="UTF-8" /><script src="./wedding-link.config.js"></script><script src="./wedding-link.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Wedding Invitation</title>
+    <meta name="description" content="Join us as we celebrate our wedding." />
+    <meta name="theme-color" content="#7a1f1f" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Wedding Invitation" />
+    <meta property="og:description" content="Join us as we celebrate our wedding." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Wedding Invitation" />
+    <meta name="twitter:description" content="Join us as we celebrate our wedding." />
+    <meta property="og:image" content="./assets/og-b1b98a2c.jpg" />
+    <meta name="twitter:image" content="./assets/og-b1b98a2c.jpg" />
+
+    <link rel="stylesheet" href="./fonts/fonts.css" />
+    <link rel="stylesheet" crossorigin href="./assets/index-vrn-46ace4cc5f.css" />
+    <script type="module" crossorigin src="./assets/index-vrn-e5c245fd61.js"></script>
+
+    <style>
+      /* ---- loading screen -------------------------------------------
+         Inline so it paints on the first frame with no extra request, and
+         styled to hand off seamlessly to the landing page: same warm cream
+         (bg-orange-100 = #ffedd5) and the same deep red as the invitation.
+         System serif only — waiting on a webfont here would defeat the point. */
+      #vrn-pre {
+        position: fixed; inset: 0; z-index: 2147483647;
+        display: flex; align-items: center; justify-content: center;
+        background: radial-gradient(circle at 50% 42%, #fff6e6 0%, #ffedd5 62%, #f6dcb8 100%);
+        font-family: Georgia, "Times New Roman", serif;
+        opacity: 1; transition: opacity .75s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #vrn-pre.vrn-done { opacity: 0; pointer-events: none; }
+      .vrn-wrap { text-align: center; padding: 0 24px; }
+      .vrn-art { position: relative; width: 208px; height: 208px; margin: 0 auto; }
+      .vrn-art svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+      /* two rings drifting in opposite directions reads as a mandala rather
+         than a spinner — slow enough not to feel like a loading throbber */
+      .vrn-spin-a { transform-origin: 100px 100px; animation: vrn-cw 26s linear infinite; }
+      .vrn-spin-b { transform-origin: 100px 100px; animation: vrn-ccw 34s linear infinite; }
+      @keyframes vrn-cw  { to { transform: rotate(360deg); } }
+      @keyframes vrn-ccw { to { transform: rotate(-360deg); } }
+      .vrn-track { fill: none; stroke: #e2c9a0; stroke-width: 3; }
+      .vrn-prog {
+        fill: none; stroke: #a8321f; stroke-width: 3; stroke-linecap: round;
+        transform: rotate(-90deg); transform-origin: 100px 100px;
+        transition: stroke-dashoffset .35s ease-out;
+      }
+      .vrn-om {
+        position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+        font-size: 52px; color: #7a1f1f; line-height: 1;
+        animation: vrn-breathe 3.4s ease-in-out infinite;
+      }
+      @keyframes vrn-breathe { 0%,100% { opacity: .82; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+      .vrn-names { margin-top: 26px; font-size: 25px; color: #7a1f1f; letter-spacing: .02em; }
+      .vrn-sub { margin-top: 7px; font-size: 12.5px; letter-spacing: .26em; text-transform: uppercase; color: #a8712f; }
+      .vrn-pct { margin-top: 15px; font-size: 12.5px; letter-spacing: .16em; color: #b08040; font-variant-numeric: tabular-nums; }
+      @media (prefers-reduced-motion: reduce) {
+        .vrn-spin-a, .vrn-spin-b, .vrn-om { animation: none; }
+        #vrn-pre { transition: none; }
+      }
+      /* Keep the app hidden until the screen lifts, so nothing half-loaded
+         flashes behind it. */
+      #root { opacity: 0; transition: opacity .6s ease; }
+      #root.vrn-ready { opacity: 1; }
+    </style>
+  <link rel="icon" type="image/png" href="./assets/JHlogo-BouHTzX5.png" /></head>
+
+  <body>
+    <div id="root"></div>
+
+    <div id="vrn-pre">
+      <div class="vrn-wrap">
+        <div class="vrn-art">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <g class="vrn-spin-a" stroke="#c9a227" fill="none" stroke-width="1.2" opacity=".75">
+              <circle cx="100" cy="100" r="92" stroke-dasharray="2 9" />
+              <circle cx="100" cy="100" r="72" stroke-dasharray="1 7" opacity=".8" />
+            </g>
+            <g class="vrn-spin-b" fill="none" stroke="#c9a227" stroke-width="1.3" opacity=".9">
+              <!-- 8 lotus petals -->
+              <g id="vrn-petal-set">
+                <path d="M100 18 C112 40 112 54 100 68 C88 54 88 40 100 18 Z" />
+                <path d="M100 18 C112 40 112 54 100 68 C88 54 88 40 100 18 Z" transform="rotate(45 100 100)" />
+                <path d="M100 18 C112 40 112 54 100 68 C88 54 88 40 100 18 Z" transform="rotate(90 100 100)" />
+                <path d="M100 18 C112 40 112 54 100 68 C88 54 88 40 100 18 Z" transform="rotate(135 100 100)" />
+                <path d="M100 18 C112 40 112 54 100 68 C88 54 88 40 100 18 Z" transform="rotate(180 100 100)" />
+                <path d="M100 18 C112 40 112 54 100 68 C88 54 88 40 100 18 Z" transform="rotate(225 100 100)" />
+                <path d="M100 18 C112 40 112 54 100 68 C88 54 88 40 100 18 Z" transform="rotate(270 100 100)" />
+                <path d="M100 18 C112 40 112 54 100 68 C88 54 88 40 100 18 Z" transform="rotate(315 100 100)" />
+              </g>
+            </g>
+            <circle class="vrn-track" cx="100" cy="100" r="84" />
+            <circle class="vrn-prog" id="vrn-prog" cx="100" cy="100" r="84"
+                    stroke-dasharray="527.79" stroke-dashoffset="527.79" />
+          </svg>
+          <div class="vrn-om">&#2384;</div>
+        </div>
+        <div class="vrn-names">Krutarth &amp; Harsiddhi</div>
+        <div class="vrn-sub">12 &ndash; 14 July 2026 &middot; Vadodara</div>
+        <div class="vrn-pct" id="vrn-pct">0%</div>
+      </div>
+    </div>
+
+    <script>
+    (function () {
+      // Manifest is emitted by vrindavan-build.mjs from what is actually on
+      // disk, so it can never drift from the deployed files.
+      var M = [{"u":"./assets/dikri-30841eb7.png","b":2873248},{"u":"./assets/envelope-v2-3fe2d994.png","b":69188},{"u":"./assets/ev1-shubh-aagman-1ffbb1f0.png","b":2865329},{"u":"./assets/ev2-raas-sangeet-f8175d44.png","b":2891590},{"u":"./assets/ev3-haldi-khela-05f8f146.png","b":3180920},{"u":"./assets/ev4-mangal-fera-55a57e81.png","b":3097760},{"u":"./assets/JHlogo-BouHTzX5.png","b":43661},{"u":"./assets/sharing-the-joy-b408a83f.png","b":3011964},{"u":"./assets/top1-ganesh-181bc4e2.png","b":2488104},{"u":"./assets/top2-shiva-cad08729.png","b":2522430}];
+      var AUDIO = "./audio/background-6d03d9e6.mp3";
+      var TOTAL = M.reduce(function (n, m) { return n + m.b; }, 0) || 1;
+
+      var pre = document.getElementById('vrn-pre');
+      var ring = document.getElementById('vrn-prog');
+      var pct = document.getElementById('vrn-pct');
+      var CIRC = 527.79;
+
+      var loaded = 0, shown = 0, target = 0, finished = false;
+      var startedAt = Date.now();
+      var MIN_MS = 900;      // don't let the screen flash past on a warm cache
+      var MAX_MS = 45000;    // never trap a visitor behind a stalled request
+
+      // Displayed progress eases toward the real figure and never goes
+      // backwards, so a burst of completions reads as a glide, not a jump.
+      function tick() {
+        shown += (target - shown) * 0.12;
+        if (target - shown < 0.004) shown = target;
+        ring.style.strokeDashoffset = String(CIRC * (1 - shown));
+        pct.textContent = Math.round(shown * 100) + '%';
+        if (!finished || shown < target) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+
+      function bump(bytes) {
+        loaded += bytes;
+        target = Math.min(1, loaded / TOTAL);
+      }
+
+      // Stream each image so progress reflects real bytes, not a file count —
+      // with images ranging 0.07MB to 3MB, counting files would lurch.
+      function grab(item) {
+        return fetch(item.u, { cache: 'force-cache' }).then(function (res) {
+          if (!res.ok || !res.body || !res.body.getReader) { bump(item.b); return; }
+          var reader = res.body.getReader();
+          return (function pump() {
+            return reader.read().then(function (r) {
+              if (r.done) return;
+              bump(r.value.length);
+              return pump();
+            });
+          })();
+        }).catch(function () {
+          // A failed asset must not hold the gate shut — the app will retry it
+          // itself when React renders the <img>.
+          bump(item.b);
+        });
+      }
+
+      function reveal() {
+        if (finished) return;
+        finished = true;
+        target = 1;
+        var wait = Math.max(0, MIN_MS - (Date.now() - startedAt));
+        setTimeout(function () {
+          document.getElementById('root').classList.add('vrn-ready');
+          pre.classList.add('vrn-done');
+          setTimeout(function () { if (pre && pre.parentNode) pre.parentNode.removeChild(pre); }, 800);
+        }, wait + 260);
+      }
+
+      var hardStop = setTimeout(reveal, MAX_MS);
+
+      Promise.all(M.map(grab)).then(function () {
+        clearTimeout(hardStop);
+        reveal();
+      });
+
+      // Audio is fetched without blocking the gate: ~8MB that only matters
+      // after the envelope is tapped, and it streams fine on demand.
+      if (AUDIO) { setTimeout(function () { fetch(AUDIO, { cache: 'force-cache' }).catch(function () {}); }, 400); }
+    })();
+    </script>
+  </body>
+</html>

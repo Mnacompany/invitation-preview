@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head><script>if(/\/index\.html$/.test(location.pathname))history.replaceState(history.state,"",location.pathname.slice(0,-10)+location.search+location.hash)</script>
+    <meta charset="UTF-8" /><script src="./wedding-link.config.js"></script><script src="./wedding-link.js"></script>
+    <link rel="icon" type="image/webp" href="./favicon.webp" />
+    <link rel="apple-touch-icon" href="./thumbnail.webp" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#f5ead8" />
+    <title>Wedding Invitation</title>
+    <style>
+      #initial-loader {
+        position: fixed;
+        z-index: 9999;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: #f5ead8;
+        color: #68431c;
+        font: 600 12px/1.2 Georgia, serif;
+        letter-spacing: 0.14em;
+        transition: opacity 0.25s ease, visibility 0.25s ease;
+      }
+      #initial-loader.is-ready {
+        opacity: 0;
+        visibility: hidden;
+      }
+    </style>
+
+    <!-- Preload only the artwork used by the opening screen. -->
+    <link rel="preload" as="image" href="./intro-to-hero/closed.webp" type="image/webp" media="(max-width: 699px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="./intro-to-hero/desktop-closed-v1.webp" type="image/webp" media="(min-width: 700px)" fetchpriority="high" />
+
+    <meta
+      name="description"
+      content="With joyful hearts, we invite you to celebrate our wedding at LH Banquet Hall, Klang."
+    />
+    
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Wedding Invitation" />
+    <meta property="og:title" content="Wedding Invitation" />
+    <meta
+      property="og:description"
+      content="Join us at LH Banquet Hall in Klang as we begin our forever."
+    />
+    <meta property="og:image" content="./thumbnail.webp" />
+    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image:width" content="1254" />
+    <meta property="og:image:height" content="1254" />
+    <meta property="og:image:alt" content="Wedding invitation" />
+
+    <!-- X / Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Wedding Invitation" />
+    <meta
+      name="twitter:description"
+      content="Celebrate with us at LH Banquet Hall, Klang."
+    />
+    <meta name="twitter:image" content="./thumbnail.webp" />
+    <meta name="twitter:image:alt" content="Wedding invitation" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" crossorigin src="./assets/index-ByechD3J.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CKBmef02.css">
+  </head>
+  <body class="bg-[#2A080C] text-[#FDFBF7] antialiased selection:bg-[#D4AF37]/30 selection:text-[#FFF8E7] overflow-x-hidden">
+    <div id="initial-loader" role="status" aria-live="polite">Loading...</div>
+    <div id="root"></div>
+  </body>
+</html>
