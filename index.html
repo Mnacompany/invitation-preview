@@ -7128,12 +7128,19 @@
   function encodeLink(o) {
     var parts = ['1'].concat(FIELDS.map(function (k) { return o[k] || ''; }));
     while (parts.length > 1 && !parts[parts.length - 1]) parts.pop();
-    var bytes = new TextEncoder().encode(parts.join('\u001f')), s = '';
-    for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i] ^ KEY[i % KEY.length]);
-    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    // a code never ends in - or _: phones leave such a last character out of a tapped link, and the design was lost.
+    // Then a filler comes after the last value (the page does not read it) until the code ends in a letter or number.
+    for (var fill = ''; ; fill += 'x') {
+      if (fill) { while (parts.length <= FIELDS.length) parts.push(''); parts[FIELDS.length + 1] = fill; }
+      var bytes = new TextEncoder().encode(parts.join('\u001f')), s = '';
+      for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i] ^ KEY[i % KEY.length]);
+      var code = btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      if (/[A-Za-z0-9]$/.test(code)) return code;
+    }
   }
   function decodeLink(code) {
     try {
+      if (code.length % 4 === 1) code = code.slice(0, -1);   // an older link whose last character was cut off
       var s = atob(code.replace(/-/g, '+').replace(/_/g, '/')), bytes = new Uint8Array(s.length);
       for (var i = 0; i < s.length; i++) bytes[i] = s.charCodeAt(i) ^ KEY[i % KEY.length];
       var parts = new TextDecoder('utf-8', { fatal: true }).decode(bytes).split('\u001f');
@@ -7191,16 +7198,27 @@
 
   var hasCouple = !!(L.groom || L.bride || L.date || L.city || L.family || L.show || L.tab);
   function pageBase() { return location.href.replace(/[?#].*$/, ''); }
-  function linkFor(to, open) {   // open = a design the link opens straight away (the link "Choose this" sends)
-    if (!hasCouple && !to && !open) return pageBase();
-    return pageBase() + '?' + encodeLink({ groom: L.groom, bride: L.bride, date: L.date, city: L.city, family: L.family,
+  // a link to send always has the page's public address, also when it is made on this PC (localhost opens on no other phone)
+  function sendBase() {
+    var m = document.querySelector('meta[property="og:url"]');
+    return m && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? m.content : pageBase();
+  }
+  function linkFor(to, open, here) {   // open = a design the link opens straight away (the link "Choose this" sends); here = for the address bar
+    var base = here ? pageBase() : sendBase();
+    if (!hasCouple && !to && !open) return base;
+    return base + '?' + encodeLink({ groom: L.groom, bride: L.bride, date: L.date, city: L.city, family: L.family,
                                            to: to || '', show: L.show, tab: L.tab, open: open || '' });
   }
   var wantOpen = String(param('open')).trim().toLowerCase();
+  if (wantOpen && !D0.some(function (d) { return d.name === wantOpen; })) {   // an older link that lost its last letter
+    var near = D0.filter(function (d) { return d.name.slice(0, -1) === wantOpen; });
+    if (near.length === 1) wantOpen = near[0].name;
+  }
   if (location.hash.length < 2 && D0.some(function (d) { return d.name === wantOpen; }))
     history.replaceState(history.state, '', location.href.replace(/#.*$/, '') + '#' + wantOpen);
   if (rawQuery) {   // the address bar shows the code, never the names
-    var tidy = linkFor(guest);
+    var shownNow = decodeURIComponent(location.hash.slice(1));
+    var tidy = linkFor(guest, D0.some(function (d) { return d.name === shownNow; }) ? shownNow : '', true);
     if (tidy !== pageBase() + location.search) history.replaceState(history.state, '', tidy + location.hash);
   }
 
@@ -7543,8 +7561,10 @@
     stage.insertBefore(frame, loading);
     viewer.classList.add('on'); document.body.classList.add('viewing');
     var hash = '#' + d.name, pushed = !!(history.state && history.state.pushed);
-    if (push && location.hash !== hash) history.pushState({ design: d.name, pushed: true }, '', hash);
-    else history.replaceState({ design: d.name, pushed: pushed }, '', hash);
+    // the address has the open design in its code too: shared or copied from the browser, it opens this design
+    var address = linkFor(guest, d.name, true) + hash;
+    if (push && location.hash !== hash) history.pushState({ design: d.name, pushed: true }, '', address);
+    else history.replaceState({ design: d.name, pushed: pushed }, '', address);
     viewer.focus({ preventScroll: true });
   }
   function hide() {
@@ -7564,7 +7584,7 @@
   }
   $('v-back').addEventListener('click', function () {
     if (history.state && history.state.pushed) history.back();
-    else { history.replaceState(null, '', location.href.replace(/#.*$/, '')); hide(); }
+    else { history.replaceState(null, '', linkFor(guest, '', true)); hide(); }
   });
   $('v-prev').addEventListener('click', function () { show(current - 1, false); });
   $('v-next').addEventListener('click', function () { show(current + 1, false); });
