@@ -7522,7 +7522,23 @@
     frame = document.createElement('iframe');
     frame.title = d.title;
     frame.allow = 'autoplay; fullscreen; clipboard-write; web-share';
-    frame.addEventListener('load', function () { loading.classList.add('done'); });
+    var f = frame, since = Date.now(), calmSince = 0;
+    function shown() { clearInterval(look); if (f === frame) loading.classList.add('done'); }
+    frame.addEventListener('load', shown);
+    // the cover goes as soon as the design's first screen is ready (its page, fonts and the pictures in view);
+    // songs, films and pictures further down go on loading behind it
+    var look = setInterval(function () {
+      if (f !== frame) return clearInterval(look);
+      try {
+        var w = f.contentWindow, doc = w.document, h = w.innerHeight, ok = doc.readyState === 'interactive' && w.location.href !== 'about:blank'
+          && doc.body && doc.body.getBoundingClientRect().height > 50 && !(doc.fonts && doc.fonts.status === 'loading');
+        if (ok) ok = Array.prototype.every.call(doc.images, function (m) {
+          if (m.complete) return true; var r = m.getBoundingClientRect();
+          return !r.width || !r.height || r.bottom < 0 || r.top > h || r.right < 0 || r.left > w.innerWidth; });
+        if (!ok) { calmSince = 0; if (Date.now() - since > 12000 && doc.readyState === 'interactive') shown(); return; }
+        if (!calmSince) calmSince = Date.now(); else if (Date.now() - calmSince >= 350) shown();
+      } catch (e) { clearInterval(look); }   // another address: wait for its load event as before
+    }, 80);
     frame.src = designUrl(d);
     stage.insertBefore(frame, loading);
     viewer.classList.add('on'); document.body.classList.add('viewing');
