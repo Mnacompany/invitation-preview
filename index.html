@@ -69,6 +69,8 @@
   /* things that rise into place as they come into view */
   .rv { opacity: 0; translate: 0 22px; transition: opacity 1s var(--ease), translate 1s var(--ease); }
   .rv.in { opacity: 1; translate: 0 0; }
+  /* the design cards only fade: a row is level from the first moment (owner, 27 Dec 2026) */
+  .item.rv { translate: none; transition: opacity .6s var(--ease); }
 
   /* ---------- opening: an ivory envelope with a wax seal ---------- */
   .intro { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -114,8 +116,8 @@
   .top .link { font-size: 10.5px; }
 
   /* ---------- hero: their names, the date, the top designs to swipe through ---------- */
-  .hero { padding: 34px 24px 10px; overflow-x: hidden; overflow-x: clip; }
-  .hero-in { max-width: 1200px; margin: 0 auto; display: grid; gap: 46px; text-align: center; }
+  .hero { padding: 34px 0 10px; overflow-x: hidden; overflow-x: clip; }
+  .hero-in { max-width: 1200px; margin: 0 auto; padding: 0 24px; text-align: center; }
   .names { margin: 22px 0 0; font: 600 clamp(56px, 15.5vw, 118px)/.95 var(--serif); letter-spacing: -.005em; color: var(--maroon); overflow-wrap: anywhere; }
   .names span { display: block; }
   .names .amp { display: inline; font-style: italic; color: var(--gold); padding-right: .12em; }
@@ -124,29 +126,29 @@
   .when i { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
   @media (max-width: 959px) { .when { flex-direction: column; gap: 10px; } .when i { display: none; } }
   .when em { font: italic 600 23px/1 var(--serif); letter-spacing: 0; text-transform: none; color: var(--gold); margin-right: 4px; }
-  .lede { max-width: 440px; margin: 24px auto 0; color: var(--muted); font-size: 16.5px; }
+  .lede { text-wrap: balance; max-width: 440px; margin: 24px auto 0; color: var(--muted); font-size: 16.5px; }
   .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px 28px; margin-top: 34px; }
   .hero-text > * { opacity: 0; translate: 0 18px; transition: opacity 1.1s var(--ease), translate 1.1s var(--ease); }
   .ready .hero-text > * { opacity: 1; translate: 0 0; }
   .ready .hero-text > :nth-child(2) { transition-delay: .08s; } .ready .hero-text > :nth-child(3) { transition-delay: .18s; }
   .ready .hero-text > :nth-child(4) { transition-delay: .26s; } .ready .hero-text > :nth-child(5) { transition-delay: .34s; }
 
-  /* the top designs: a row of phones to swipe through, the one in the middle stands in front */
-  .reel { min-width: 0; }
-  .reel-label { margin: 0 0 20px; font: 500 11.5px/1.5 var(--sans); letter-spacing: .26em; text-transform: uppercase; text-align: center; color: var(--gold); }
-  .fan { position: relative; width: 100%; max-width: 760px; height: clamp(356px, 105vw, 532px); margin: 0 auto; touch-action: pan-y; cursor: grab;
-         -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  /* the top designs: a wide curve of phones across the whole page (owner's reference picture, 27 Dec 2026). They stand on a
+     big wheel whose middle is far below: --a = the phone's angle, --turn = where the wheel's middle is. The outer ones fade out. */
+  .reel { margin-top: 44px; }
+  .reel-label { margin: 0 0 8px; font: 500 11.5px/1.5 var(--sans); letter-spacing: .26em; text-transform: uppercase; text-align: center; color: var(--gold); }
+  .fan { --pw: clamp(176px, 50vw, 236px); position: relative; width: 100%; height: calc(var(--pw) * 2.2 + 100px); overflow: hidden; touch-action: pan-y; cursor: grab;
+         -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+         -webkit-mask-image: linear-gradient(#000 calc(100% - 74px), transparent); mask-image: linear-gradient(#000 calc(100% - 74px), transparent); }
+  @media (min-width: 700px) { .fan { --pw: clamp(200px, 15.6vw, 330px); } }
   .fan.drag { cursor: grabbing; }
-  .fan::before { content: ""; position: absolute; left: 50%; bottom: 0; width: min(80%, 432px); height: 90%; transform: translateX(-50%);
-                 border-radius: 999px 999px 0 0; background: linear-gradient(180deg, #ece0cc 0%, #f1e8da 62%, rgba(247, 242, 234, 0) 100%); }
-  .ph { position: absolute; left: 50%; bottom: 5%; z-index: 1; width: clamp(150px, 43vw, 220px); padding: 0; border: 0; background: none; cursor: pointer;
-        transform-origin: 50% 100%; transform: translateX(calc(-50% + var(--x, 0px))) rotate(var(--r, 0deg)) scale(var(--s, 1));
-        opacity: 0; translate: 0 60px; transition: opacity 1.2s var(--ease), translate 1.2s var(--ease), transform .75s var(--ease); }
+  .ph { position: absolute; left: 50%; top: 28px; z-index: 1; width: var(--pw); margin-left: calc(var(--pw) / -2); padding: 0; border: 0; background: none; cursor: pointer;
+        transform-origin: 50% var(--turn, 2000px); transform: rotate(var(--a, 0deg));
+        opacity: 0; translate: 0 60px; transition: opacity 1.2s var(--ease), translate 1.2s var(--ease), transform .9s var(--ease); }
   .ready .ph { opacity: var(--o, 1); translate: 0 0; }
-  .fan.live .ph { transition: opacity .5s ease, transform .75s var(--ease); }
-  .fan.drag .ph { transition: none; }
+  .fan.live .ph { transition: opacity .5s ease, transform .9s var(--ease); }
+  .fan.drag .ph, .fan .ph.jump { transition: none; }
   .ph.far { visibility: hidden; pointer-events: none; }
-  .ph .device::before { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; background: #2a1a10; opacity: var(--dim, 0); transition: opacity .6s ease; pointer-events: none; }
   .ph:focus-visible { outline: none; } .ph:focus-visible .device { box-shadow: 0 0 0 3px var(--ivory), 0 0 0 5px var(--gold); }
   .reel-foot { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: center; max-width: 400px; margin: 6px auto 0; text-align: center; }
   .reel-go { width: 48px; height: 48px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: none; color: var(--maroon); cursor: pointer; transition: border-color .3s, background .3s; }
@@ -204,7 +206,8 @@
 
   /* the designs: phone-shaped cards like the older page (template.html; owner: "this I like the older one", 22 Dec 2026)
      - the picture fills the phone, "Your names" at the top, "See it with your names" at the bottom; 2 in a row on a phone, 3 on a computer */
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; max-width: 760px; margin: 30px auto 0; padding: 0 20px; }
+  /* align-items: start - a stretched button centres its content, so cards with a short text stood lower (27 Dec 2026) */
+  .grid { display: grid; align-items: start; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; max-width: 760px; margin: 30px auto 0; padding: 0 20px; }
   @media (min-width: 700px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 22px; } }
   @media (max-width: 699px) { .grid > .item:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 7px); } }
   .grid.many { max-width: 1120px; }
@@ -241,13 +244,10 @@
   .foot p { max-width: 440px; margin: 18px auto 0; font: italic 500 18px/1.5 var(--serif); color: var(--muted); }
 
   @media (min-width: 960px) {
-    .hero { padding-top: 20px; }
-    .hero-in { grid-template-columns: 1.05fr 1fr; align-items: center; min-height: min(760px, calc(100vh - 90px)); text-align: left; }
-    .hero .eyebrow { justify-content: flex-start; }
-    .hero .eyebrow::before { display: none; }
-    .when, .actions { justify-content: flex-start; }
-    .lede { margin-left: 0; }
-    .fan { height: 532px; }
+    .hero { padding-top: 16px; }
+    .names { margin-top: 14px; font-size: clamp(72px, 7vw, 112px); }
+    .names span { display: inline-block; } .names .amp { display: inline; padding: 0 .16em; }
+    .when { margin-top: 20px; } .lede { margin-top: 14px; max-width: 620px; } .actions { margin-top: 22px; } .reel { margin-top: 34px; }
   }
 
   /* ---------- viewer: one design inside this page ---------- */
@@ -7061,6 +7061,7 @@
           <a class="link" id="h-wa" href="#" target="_blank" rel="noopener">Ask us on WhatsApp</a>
         </div>
       </div>
+    </div>
       <div class="reel" id="reel" role="group" aria-roledescription="carousel">
         <p class="reel-label" id="reel-label"></p>
         <div class="fan" id="fan"></div>
@@ -7071,7 +7072,6 @@
         </div>
         <div class="reel-dots" id="reel-dots" aria-hidden="true"></div>
       </div>
-    </div>
   </section>
 
   <section class="steps" id="s-steps">
@@ -7640,28 +7640,29 @@
   (function reel() {
     var top = (C.top || []).map(function (n) { return D0.filter(function (d) { return d.name === n; })[0]; }).filter(Boolean);
     if (top.length < 3) top = D0.slice(0, 5);
-    var n = top.length, fan = $('fan'), at = 0, shift = 0, pw = 0, step = 0, calm = 0, seen = true, over = false;
+    var n = top.length, fan = $('fan'), at = 0, shift = 0, pw = 0, STEP = 6.8, last = [], calm = 0, seen = true;
     $('reel-label').textContent = C.top_label || ''; $('reel-label').hidden = !C.top_label || picked.length > 0;
     $('reel').setAttribute('aria-label', C.top_label || 'Designs');
     if (n < 2) { $('reel-prev').style.visibility = $('reel-next').style.visibility = 'hidden'; }
     var phones = top.map(function (d, i) {
-      var b = el('button', 'ph'); b.type = 'button'; b.appendChild(device(d, i < 3 || i > n - 3));
-      b.addEventListener('click', function () { if (moved) return; if (i === at) openDesign(d); else { rest(); go(i); } });
+      var b = el('button', 'ph'); b.type = 'button'; b.appendChild(device(d, i < 5 || i > n - 5));
+      b.addEventListener('click', function () { if (moved) return; rest(); openDesign(d); });
       fan.appendChild(b); return b;
     });
     var dots = top.map(function () { var i = el('i'); $('reel-dots').appendChild(i); return i; });
     function wrap(o) { return n < 3 ? o : ((o + n / 2) % n + n) % n - n / 2; }
-    function measure() { pw = phones[0].offsetWidth || 200; var room = fan.clientWidth / 2 - pw * 0.43; step = Math.max(pw * 0.5, Math.min(pw * 0.86, room * 0.66)); place(); }
+    // neighbours stand 0.9 of a phone's width apart at half height, STEP degrees turned: that gives the wheel's radius
+    function measure() { pw = phones[0].offsetWidth || 200; fan.style.setProperty('--turn', (phones[0].offsetHeight / 2 + pw * 0.9 / (STEP * Math.PI / 180)).toFixed(0) + 'px'); place(); }
     function place() {
+      var side = (fan.clientWidth / 2 + pw * 1.2) / (pw * 0.9);     // this many steps from the middle a phone is out of sight
       phones.forEach(function (b, i) {
-        var o = wrap(i - at - shift), a = Math.abs(o), z = o < 0 ? -1 : 1, near = Math.min(a, 1), next = Math.max(0, Math.min(a - 1, 1.5));
-        b.style.setProperty('--x', (z * (near * step + next * step * 0.62)).toFixed(1) + 'px');
-        b.style.setProperty('--r', (z * (near * 8 + next * 5)).toFixed(2) + 'deg');
-        b.style.setProperty('--s', (1 - near * 0.14 - next * 0.12).toFixed(3));
-        b.style.setProperty('--o', a <= 2 ? 1 : a >= 2.5 ? 0 : ((2.5 - a) * 2).toFixed(2));
-        b.style.setProperty('--dim', (Math.min(a, 2) * 0.13).toFixed(3));
-        b.style.zIndex = String(20 - Math.round(a * 4)); b.classList.toggle('far', a >= 2.6);
-        b.tabIndex = i === at ? 0 : -1; b.setAttribute('aria-label', (i === at ? 'Open ' : 'Show ') + top[i].title);
+        var o = wrap(i - at - shift), a = Math.abs(o), jump = last[i] !== undefined && Math.abs(o - last[i]) > n / 2; last[i] = o;
+        // the row has no end: a phone that goes round to the other side is put there unseen, not moved across the page
+        if (jump) { b.classList.add('jump'); b.style.setProperty('--o', 0); }
+        b.style.setProperty('--a', (o * STEP).toFixed(3) + 'deg'); b.style.zIndex = String(40 - Math.round(a * 2));
+        if (jump) { void b.offsetWidth; b.classList.remove('jump'); }
+        b.style.setProperty('--o', n < 3 ? 1 : Math.max(0, Math.min(1, (n / 2 - a) * 2)).toFixed(2)); b.classList.toggle('far', a > side + 1);
+        b.tabIndex = i === at ? 0 : -1; b.setAttribute('aria-label', 'Open ' + top[i].title);
       });
     }
     function say() {
@@ -7669,7 +7670,7 @@
       dots.forEach(function (i, k) { i.classList.toggle('on', k === at); });
     }
     function go(i) { at = (i % n + n) % n; shift = 0; place(); say(); }
-    function rest() { calm = Date.now() + 12000; }      // someone is choosing: no moving on by itself for a while
+    function rest() { calm = Date.now() + 5000; }      // someone is choosing: no moving on by itself for a while
     $('reel-prev').addEventListener('click', function () { rest(); go(at - 1); });
     $('reel-next').addEventListener('click', function () { rest(); go(at + 1); });
     $('reel').addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); rest(); go(at + (e.key === 'ArrowLeft' ? -1 : 1)); if (fan.contains(document.activeElement)) phones[at].focus({ preventScroll: true }); } });
@@ -7679,7 +7680,7 @@
     window.addEventListener('pointermove', function (e) {
       if (x0 === null || e.pointerId !== id) return; var dx = e.clientX - x0;
       if (!moved) { if (Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(e.clientY - y0)) return; moved = true; fan.classList.add('drag', 'live'); }
-      shift = Math.max(-2, Math.min(2, -dx / (pw * 0.8))); if (n < 3) shift *= 0.4; place();
+      shift = Math.max(-5, Math.min(5, -dx / (pw * 0.9))); if (n < 3) shift *= 0.4; place();
     });
     function drop(e) {
       if (x0 === null || e.pointerId !== id) return; var dx = e.clientX - x0, fast = Math.abs(dx) / Math.max(1, Date.now() - t0) > 0.35; x0 = null; if (!moved) return;
@@ -7687,13 +7688,13 @@
     }
     window.addEventListener('pointerup', drop); window.addEventListener('pointercancel', drop);
     fan.addEventListener('dragstart', function (e) { e.preventDefault(); });
-    // it moves on by itself every few seconds, only while it is on screen and nobody is using it
-    $('reel').addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') over = true; }); $('reel').addEventListener('pointerleave', function () { over = false; });
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (l) { seen = l[l.length - 1].isIntersecting; }, { threshold: 0.35 }).observe(fan);
+    // it moves on by itself every few seconds, also with the mouse on it (the row is as wide as the page; owner, 27 Dec 2026);
+    // it waits a little after a swipe, an arrow or a tap, and while someone steps through it with the keyboard
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (l) { seen = l[l.length - 1].isIntersecting; }, { threshold: 0.12 }).observe(fan);
     if (!reduce && n > 2) setInterval(function () {
-      if (!document.body.classList.contains('ready') || !seen || over || document.hidden || Date.now() < calm || $('viewer').classList.contains('on') || $('reel').contains(document.activeElement)) return;
+      if (!document.body.classList.contains('ready') || !seen || x0 !== null || document.hidden || Date.now() < calm || $('viewer').classList.contains('on') || $('reel').querySelector(':focus-visible')) return;
       fan.classList.add('live'); go(at + 1);
-    }, 3800);
+    }, 3000);
     window.addEventListener('resize', measure); measure(); say();
     ['reel-prev', 'reel-next'].forEach(function (k) { $(k).addEventListener('pointerdown', function () { fan.classList.add('live'); }); });
   })();
@@ -7795,7 +7796,6 @@
       b.appendChild(el('h3', null, d.title));
       b.appendChild(el('span', 'about', d.about));
       b.addEventListener('click', function () { show(i, true); });
-      if (!drawn) b.style.transitionDelay = (i % 3) * 90 + 'ms';
       box.appendChild(b);
       if (!drawn) reveal(b);
     });
